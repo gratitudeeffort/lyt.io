@@ -1,0 +1,1599 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>临远堂中药（江西）有限公司 — 诚信为人·良心制药</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== 全局变量 ===== */
+    :root {
+      --clr-primary:   #2D5016;   /* 深草绿 */
+      --clr-secondary: #4A7C24;   /* 中草绿 */
+      --clr-accent:    #C8960C;   /* 金黄 */
+      --clr-accent-lt: #E8B84B;   /* 浅金 */
+      --clr-dark:      #1A1A1A;
+      --clr-dark-2:    #2C2C2C;
+      --clr-light:     #F7F3EC;   /* 米白 */
+      --clr-text:      #3D3D3D;
+      --font-serif:    'Noto Serif SC', serif;
+      --font-sans:     'Noto Sans SC', sans-serif;
+      --shadow-sm:     0 2px 12px rgba(0,0,0,.12);
+      --shadow-md:     0 6px 30px rgba(0,0,0,.18);
+      --shadow-lg:     0 16px 60px rgba(0,0,0,.22);
+      --radius:        6px;
+      --transition:    .35s cubic-bezier(.4,0,.2,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      color: var(--clr-text);
+      background: #fff;
+      overflow-x: hidden;
+    }
+
+    /* ===== 公共排版 ===== */
+    .section-label {
+      display: inline-block;
+      font-size: .75rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--clr-accent);
+      font-weight: 600;
+      margin-bottom: .75rem;
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.7rem, 3.5vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--clr-primary);
+    }
+    .section-title.light { color: #fff; }
+    .section-divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--clr-accent), var(--clr-accent-lt));
+      margin: 1rem 0 1.5rem;
+      border-radius: 2px;
+    }
+    .section-divider.center { margin-inline: auto; }
+    .lead-text {
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: #555;
+    }
+    .lead-text.light { color: rgba(255,255,255,.82); }
+
+    /* ===== 顶部信息条 ===== */
+    #topbar {
+      background: var(--clr-primary);
+      color: rgba(255,255,255,.85);
+      font-size: .8rem;
+      padding: .45rem 0;
+    }
+    #topbar a { color: var(--clr-accent-lt); text-decoration: none; }
+    #topbar a:hover { color: #fff; }
+
+    /* ===== 导航栏 ===== */
+    #mainNav {
+      background: rgba(26, 26, 26, .92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: .9rem 0;
+      transition: background var(--transition), box-shadow var(--transition);
+      z-index: 1050;
+    }
+    #mainNav.scrolled {
+      background: var(--clr-dark);
+      box-shadow: 0 4px 20px rgba(0,0,0,.4);
+    }
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+    .brand-logo-box {
+      width: 46px;
+      height: 46px;
+      background: linear-gradient(135deg, var(--clr-primary), var(--clr-secondary));
+      border: 2px solid var(--clr-accent);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--clr-accent);
+      flex-shrink: 0;
+    }
+    .brand-text-main {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.1;
+    }
+    .brand-text-sub {
+      font-size: .7rem;
+      color: var(--clr-accent-lt);
+      letter-spacing: .12em;
+    }
+    .nav-link {
+      color: rgba(255,255,255,.82) !important;
+      font-size: .9rem;
+      font-weight: 500;
+      letter-spacing: .04em;
+      padding: .5rem 1rem !important;
+      position: relative;
+      transition: color var(--transition);
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 50%; right: 50%;
+      height: 2px;
+      background: var(--clr-accent);
+      transition: left var(--transition), right var(--transition);
+    }
+    .nav-link:hover { color: var(--clr-accent-lt) !important; }
+    .nav-link:hover::after { left: 1rem; right: 1rem; }
+    .nav-cta {
+      background: var(--clr-accent);
+      color: var(--clr-dark) !important;
+      border-radius: 3px;
+      font-weight: 700;
+      padding: .5rem 1.25rem !important;
+    }
+    .nav-cta:hover { background: var(--clr-accent-lt); }
+    .nav-cta::after { display: none; }
+    .navbar-toggler { border-color: rgba(255,255,255,.3); }
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255%2C255%2C255%2C.75%29' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+
+    /* ===== HERO ===== */
+    #hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(160deg, rgba(26,40,10,.78) 0%, rgba(30,30,20,.60) 55%, rgba(10,15,5,.82) 100%),
+        url('https://miaoda-site-img.cdn.bcebos.com/images/baidu_image_search_8755edd2-9c95-4998-aad3-ac1a9f0c1fe3.jpg') center/cover no-repeat fixed;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 2 L32 20 L50 20 L36 31 L41 49 L30 38 L19 49 L24 31 L10 20 L28 20 Z' fill='none' stroke='rgba(200,150,12,0.04)' stroke-width='1'/%3E%3C/svg%3E") repeat;
+      opacity: .6;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: rgba(200,150,12,.15);
+      border: 1px solid rgba(200,150,12,.4);
+      color: var(--clr-accent-lt);
+      font-size: .8rem;
+      letter-spacing: .15em;
+      padding: .35rem 1rem;
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.6rem, 7vw, 5.5rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.1;
+      text-shadow: 0 4px 24px rgba(0,0,0,.5);
+      margin-bottom: .75rem;
+    }
+    .hero-title span { color: var(--clr-accent); }
+    .hero-subtitle {
+      font-family: var(--font-serif);
+      font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+      color: rgba(255,255,255,.82);
+      font-weight: 400;
+      letter-spacing: .12em;
+      margin-bottom: 1rem;
+    }
+    .hero-desc {
+      font-size: 1rem;
+      color: rgba(255,255,255,.68);
+      line-height: 1.9;
+      max-width: 540px;
+      margin-bottom: 2.5rem;
+    }
+    .btn-gold {
+      background: linear-gradient(90deg, var(--clr-accent), var(--clr-accent-lt));
+      color: var(--clr-dark);
+      font-weight: 700;
+      font-size: .95rem;
+      padding: .85rem 2.4rem;
+      border: none;
+      border-radius: 3px;
+      letter-spacing: .06em;
+      transition: transform var(--transition), box-shadow var(--transition);
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(200,150,12,.4);
+      color: var(--clr-dark);
+    }
+    .btn-outline-light-custom {
+      background: transparent;
+      color: #fff;
+      font-weight: 600;
+      font-size: .95rem;
+      padding: .8rem 2rem;
+      border: 1.5px solid rgba(255,255,255,.5);
+      border-radius: 3px;
+      letter-spacing: .06em;
+      transition: all var(--transition);
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-outline-light-custom:hover {
+      background: rgba(255,255,255,.12);
+      border-color: #fff;
+      color: #fff;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 3.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,.15);
+      flex-wrap: wrap;
+    }
+    .hero-stat-item strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--clr-accent);
+      line-height: 1;
+    }
+    .hero-stat-item span {
+      font-size: .8rem;
+      color: rgba(255,255,255,.65);
+      letter-spacing: .08em;
+    }
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .4rem;
+      color: rgba(255,255,255,.5);
+      font-size: .75rem;
+      letter-spacing: .12em;
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+    /* 右侧装饰卡片 */
+    .hero-card {
+      background: rgba(255,255,255,.06);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 8px;
+      padding: 2rem;
+    }
+    .hero-card-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .hero-card-item:last-child { border-bottom: none; }
+    .hero-card-icon {
+      width: 42px;
+      height: 42px;
+      background: rgba(200,150,12,.18);
+      border: 1px solid rgba(200,150,12,.35);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--clr-accent);
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .hero-card-text h6 {
+      font-family: var(--font-serif);
+      color: #fff;
+      font-weight: 600;
+      margin-bottom: .2rem;
+    }
+    .hero-card-text p { font-size: .82rem; color: rgba(255,255,255,.6); margin: 0; }
+
+    /* ===== 资质认证横幅 ===== */
+    #cert-bar {
+      background: var(--clr-dark);
+      padding: 1.5rem 0;
+      border-top: 1px solid rgba(255,255,255,.05);
+    }
+    .cert-item {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      color: rgba(255,255,255,.75);
+      font-size: .88rem;
+      font-weight: 500;
+    }
+    .cert-item i { color: var(--clr-accent); font-size: 1.4rem; }
+    .cert-divider {
+      width: 1px;
+      height: 36px;
+      background: rgba(255,255,255,.12);
+    }
+
+    /* ===== 关于我们 ===== */
+    #about { padding: 7rem 0; background: #fff; }
+    .about-img-wrapper {
+      position: relative;
+    }
+    .about-img-main {
+      width: 100%;
+      height: 460px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+    }
+    .about-img-badge {
+      position: absolute;
+      bottom: -1.5rem;
+      right: -1.5rem;
+      background: var(--clr-primary);
+      color: #fff;
+      padding: 1.5rem 2rem;
+      border-radius: var(--radius);
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+    .about-img-badge strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--clr-accent);
+      line-height: 1;
+    }
+    .about-img-badge span { font-size: .8rem; color: rgba(255,255,255,.7); letter-spacing: .1em; }
+    .about-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      background: var(--clr-light);
+      border-left: 3px solid var(--clr-accent);
+      padding: .5rem 1rem;
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--clr-primary);
+      margin: .25rem;
+      border-radius: 0 3px 3px 0;
+    }
+    .about-list li {
+      padding: .55rem 0;
+      border-bottom: 1px solid #f0f0f0;
+      display: flex;
+      align-items: flex-start;
+      gap: .75rem;
+      font-size: .95rem;
+    }
+    .about-list li i { color: var(--clr-accent); margin-top: .15rem; flex-shrink: 0; }
+
+    /* ===== 统计数据 ===== */
+    #stats {
+      background: linear-gradient(135deg, var(--clr-primary) 0%, #1e3a0a 60%, var(--clr-dark) 100%);
+      padding: 5rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+    #stats::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(200,150,12,.08) 0%, transparent 70%);
+    }
+    .stat-card {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      position: relative;
+    }
+    .stat-card::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 25%;
+      bottom: 25%;
+      width: 1px;
+      background: rgba(255,255,255,.1);
+    }
+    .stat-card:last-child::after { display: none; }
+    .stat-num {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 900;
+      color: var(--clr-accent);
+      line-height: 1;
+      margin-bottom: .4rem;
+    }
+    .stat-num sup {
+      font-size: .5em;
+      vertical-align: super;
+      color: var(--clr-accent-lt);
+    }
+    .stat-unit {
+      font-size: .9rem;
+      color: rgba(255,255,255,.55);
+      display: block;
+      margin-bottom: .25rem;
+    }
+    .stat-label {
+      font-size: .82rem;
+      color: rgba(255,255,255,.75);
+      letter-spacing: .08em;
+      font-weight: 500;
+    }
+
+    /* ===== 产品系列 ===== */
+    #products { padding: 7rem 0; background: var(--clr-light); }
+    .product-card {
+      background: #fff;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition);
+      height: 100%;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+    .product-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+    .product-overlay {
+      position: relative;
+    }
+    .product-overlay::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(26,40,10,.75) 0%, transparent 55%);
+    }
+    .product-badge {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: var(--clr-accent);
+      color: var(--clr-dark);
+      font-size: .7rem;
+      font-weight: 700;
+      padding: .25rem .7rem;
+      border-radius: 2px;
+      z-index: 1;
+    }
+    .product-body {
+      padding: 1.5rem;
+    }
+    .product-body h5 {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--clr-primary);
+      margin-bottom: .5rem;
+    }
+    .product-body p {
+      font-size: .88rem;
+      color: #666;
+      line-height: 1.7;
+      margin: 0;
+    }
+    .product-icon-wrap {
+      width: 100%;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4.5rem;
+    }
+    .prd-green { background: linear-gradient(135deg, #1e3d0c, #2D5016); color: var(--clr-accent); }
+    .prd-amber { background: linear-gradient(135deg, #4a3200, #7a5500); color: var(--clr-accent-lt); }
+    .prd-teal  { background: linear-gradient(135deg, #0d3d2e, #155c43); color: #5ecfaa; }
+    .prd-wine  { background: linear-gradient(135deg, #3d0d1a, #5c1528); color: #e8a0b0; }
+    .prd-blue  { background: linear-gradient(135deg, #0d2040, #1a3a6b); color: #80b8f0; }
+    .prd-gray  { background: linear-gradient(135deg, #2a2a2a, #444444); color: #c8c8c8; }
+
+    /* ===== 核心优势 ===== */
+    #advantages { padding: 7rem 0; background: #fff; }
+    .adv-card {
+      padding: 2.5rem 2rem;
+      border: 1px solid #eee;
+      border-radius: var(--radius);
+      position: relative;
+      overflow: hidden;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      height: 100%;
+    }
+    .adv-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--clr-primary), var(--clr-accent));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+    .adv-card:hover { border-color: transparent; box-shadow: var(--shadow-md); }
+    .adv-card:hover::before { transform: scaleX(1); }
+    .adv-icon {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, var(--clr-light), #e8e0d0);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: var(--clr-primary);
+      margin-bottom: 1.25rem;
+      transition: background var(--transition), color var(--transition);
+    }
+    .adv-card:hover .adv-icon {
+      background: linear-gradient(135deg, var(--clr-primary), var(--clr-secondary));
+      color: var(--clr-accent);
+    }
+    .adv-card h5 {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--clr-primary);
+      margin-bottom: .6rem;
+    }
+    .adv-card p { font-size: .9rem; color: #666; line-height: 1.8; margin: 0; }
+
+    /* ===== 企业文化 ===== */
+    #culture {
+      padding: 7rem 0;
+      background:
+        linear-gradient(135deg, rgba(26,40,10,.92) 0%, rgba(20,20,15,.94) 100%),
+        url('https://miaoda-site-img.cdn.bcebos.com/images/baidu_image_search_72958a73-f506-43e8-834e-d018ae2f755d.jpg') center/cover fixed;
+      position: relative;
+    }
+    .culture-card {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(200,150,12,.25);
+      border-radius: var(--radius);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      transition: background var(--transition), border-color var(--transition), transform var(--transition);
+      height: 100%;
+    }
+    .culture-card:hover {
+      background: rgba(200,150,12,.1);
+      border-color: rgba(200,150,12,.5);
+      transform: translateY(-5px);
+    }
+    .culture-num {
+      font-family: var(--font-serif);
+      font-size: 4rem;
+      font-weight: 900;
+      color: rgba(200,150,12,.2);
+      line-height: 1;
+      margin-bottom: .5rem;
+    }
+    .culture-card h4 {
+      font-family: var(--font-serif);
+      color: var(--clr-accent);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: .75rem;
+    }
+    .culture-card p { color: rgba(255,255,255,.72); font-size: .92rem; line-height: 1.85; margin: 0; }
+
+    /* ===== 招商合作 ===== */
+    #business { padding: 7rem 0; background: var(--clr-light); }
+    .biz-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 2rem 1.75rem;
+      box-shadow: var(--shadow-sm);
+      border-bottom: 3px solid transparent;
+      transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+      height: 100%;
+    }
+    .biz-card:hover {
+      border-bottom-color: var(--clr-accent);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+    }
+    .biz-icon {
+      font-size: 2.2rem;
+      color: var(--clr-primary);
+      margin-bottom: 1rem;
+    }
+    .biz-card h5 {
+      font-family: var(--font-serif);
+      color: var(--clr-primary);
+      font-weight: 700;
+      margin-bottom: .5rem;
+    }
+    .biz-card p { font-size: .88rem; color: #666; line-height: 1.75; margin: 0; }
+
+    /* ===== 联系我们 ===== */
+    #contact { padding: 5.5rem 0; background: var(--clr-dark); }
+    .contact-info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .contact-info-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(200,150,12,.15);
+      border: 1px solid rgba(200,150,12,.3);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--clr-accent);
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .contact-info-text h6 {
+      color: rgba(255,255,255,.55);
+      font-size: .78rem;
+      letter-spacing: .1em;
+      margin-bottom: .2rem;
+    }
+    .contact-info-text p { color: #fff; font-size: .95rem; margin: 0; line-height: 1.6; }
+    .contact-form .form-control {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.12);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: .8rem 1rem;
+      transition: border-color var(--transition), background var(--transition);
+    }
+    .contact-form .form-control:focus {
+      background: rgba(255,255,255,.08);
+      border-color: var(--clr-accent);
+      box-shadow: 0 0 0 3px rgba(200,150,12,.15);
+      color: #fff;
+    }
+    .contact-form .form-control::placeholder { color: rgba(255,255,255,.35); }
+    .contact-form label { color: rgba(255,255,255,.65); font-size: .85rem; margin-bottom: .4rem; }
+
+    /* ===== 页脚 ===== */
+    #footer {
+      background: #0d0d0d;
+      padding: 3.5rem 0 1.5rem;
+      border-top: 1px solid rgba(255,255,255,.05);
+    }
+    .footer-logo strong {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      color: #fff;
+    }
+    .footer-desc {
+      font-size: .85rem;
+      color: rgba(255,255,255,.45);
+      line-height: 1.8;
+      margin: 1rem 0;
+    }
+    .footer-links h6 {
+      color: rgba(255,255,255,.65);
+      font-size: .75rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .footer-links ul { list-style: none; padding: 0; margin: 0; }
+    .footer-links li { margin-bottom: .5rem; }
+    .footer-links a {
+      color: rgba(255,255,255,.45);
+      text-decoration: none;
+      font-size: .85rem;
+      transition: color var(--transition);
+    }
+    .footer-links a:hover { color: var(--clr-accent-lt); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.06);
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .5rem;
+    }
+    .footer-bottom p { color: rgba(255,255,255,.35); font-size: .78rem; margin: 0; }
+
+    /* ===== 浮动电话按钮 ===== */
+    .float-btn {
+      position: fixed;
+      right: 1.75rem;
+      bottom: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: .6rem;
+      z-index: 999;
+    }
+    .float-btn a {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      text-decoration: none;
+      box-shadow: 0 4px 16px rgba(0,0,0,.3);
+      transition: transform var(--transition);
+    }
+    .float-btn a:hover { transform: scale(1.12); }
+    .float-phone { background: var(--clr-accent); color: var(--clr-dark); }
+    .float-top   { background: var(--clr-primary); color: #fff; }
+
+    /* ===== 响应式 ===== */
+    @media (max-width: 767px) {
+      #hero { min-height: auto; padding: 8rem 0 5rem; }
+      .hero-card { display: none; }
+      .about-img-badge { right: .5rem; bottom: -1rem; }
+      .stat-card::after { display: none; }
+      .cert-divider { display: none; }
+    }
+    @media (max-width: 991px) {
+      .about-img-wrapper { margin-bottom: 3rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ===== 顶部信息条 ===== -->
+<div id="topbar">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <div class="d-flex gap-3 flex-wrap">
+        <span><i class="bi bi-telephone-fill me-1"></i>招商热线：400-XXX-XXXX</span>
+        <span><i class="bi bi-geo-alt-fill me-1"></i>江西省樟树市 · 中国药都</span>
+      </div>
+      <div class="d-flex gap-3">
+        <a href="#"><i class="bi bi-wechat me-1"></i>微信</a>
+        <a href="#"><i class="bi bi-globe me-1"></i>官网</a>
+        <a href="#contact" class="text-white"><i class="bi bi-envelope me-1"></i>联系我们</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 导航栏 ===== -->
+<nav id="mainNav" class="navbar navbar-expand-lg fixed-top" style="top:0; margin-top:0;">
+  <!-- 由JS控制topbar偏移 -->
+  <div class="container">
+    <a class="navbar-brand" href="#">
+      <div class="brand-logo-box">临</div>
+      <div>
+        <div class="brand-text-main">临远堂</div>
+        <div class="brand-text-sub">LINGYUAN TANG · 中药（江西）有限公司</div>
+      </div>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+        <li class="nav-item"><a class="nav-link" href="#about">关于我们</a></li>
+        <li class="nav-item"><a class="nav-link" href="#products">产品系列</a></li>
+        <li class="nav-item"><a class="nav-link" href="#advantages">核心优势</a></li>
+        <li class="nav-item"><a class="nav-link" href="#culture">企业文化</a></li>
+        <li class="nav-item"><a class="nav-link" href="#business">招商合作</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">联系我们</a></li>
+        <li class="nav-item ms-lg-2">
+          <a class="nav-link nav-cta" href="#contact">立即合作</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="container py-5">
+    <div class="row align-items-center g-5">
+      <!-- 左侧文字 -->
+      <div class="col-lg-7">
+        <div class="hero-badge">
+          <i class="bi bi-award-fill"></i>
+          <span>中国药都·江西樟树 · 1700余年中医药文化传承</span>
+        </div>
+        <h1 class="hero-title">
+          临远堂<br /><span>诚信为人</span><br />良心制药
+        </h1>
+        <p class="hero-subtitle">传承神农百草文化 · 弘扬传统商道美德</p>
+        <p class="hero-desc">
+          临远堂中药（江西）有限公司，坐落于拥有1700余年中医药文化底蕴的中国药都——江西樟树，
+          集生产、销售、药材种植、科研于一体，以绿色发展为主，服务社会、造福百姓。
+        </p>
+        <div class="d-flex gap-3 flex-wrap">
+          <a href="#about" class="btn-gold">了解更多 <i class="bi bi-arrow-right ms-1"></i></a>
+          <a href="#business" class="btn-outline-light-custom">招商合作</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat-item">
+            <strong>3000<sup>万+</sup></strong>
+            <span>总投资额</span>
+          </div>
+          <div class="hero-stat-item">
+            <strong>1000<sup>+</sup></strong>
+            <span>经营品种</span>
+          </div>
+          <div class="hero-stat-item">
+            <strong>1.2<sup>亿</sup></strong>
+            <span>年销售额</span>
+          </div>
+          <div class="hero-stat-item">
+            <strong>150<sup>人</sup></strong>
+            <span>专业团队</span>
+          </div>
+        </div>
+      </div>
+      <!-- 右侧卡片 -->
+      <div class="col-lg-5">
+        <div class="hero-card">
+          <div class="hero-card-item">
+            <div class="hero-card-icon"><i class="bi bi-patch-check-fill"></i></div>
+            <div class="hero-card-text">
+              <h6>国家GMP认证</h6>
+              <p>严格遵循良好生产规范，品质全程可溯</p>
+            </div>
+          </div>
+          <div class="hero-card-item">
+            <div class="hero-card-icon"><i class="bi bi-shield-check"></i></div>
+            <div class="hero-card-text">
+              <h6>QS / ISO-9001 认证</h6>
+              <p>国际质量体系认证，保障100%出厂合格率</p>
+            </div>
+          </div>
+          <div class="hero-card-item">
+            <div class="hero-card-icon"><i class="bi bi-leaf-fill"></i></div>
+            <div class="hero-card-text">
+              <h6>稀有名贵中草药</h6>
+              <p>1000余种经营品种，年产能4000余吨</p>
+            </div>
+          </div>
+          <div class="hero-card-item">
+            <div class="hero-card-icon"><i class="bi bi-globe-americas"></i></div>
+            <div class="hero-card-text">
+              <h6>OEM代加工 · 外贸出口</h6>
+              <p>全国连锁·加盟代理·电子商务·出口贸易</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <span>向下滚动</span>
+    <i class="bi bi-chevron-down"></i>
+  </div>
+</section>
+
+<!-- ===== 资质认证横幅 ===== -->
+<div id="cert-bar">
+  <div class="container">
+    <div class="d-flex justify-content-center align-items-center gap-4 flex-wrap">
+      <div class="cert-item">
+        <i class="bi bi-patch-check-fill"></i>
+        <span>国家GMP认证</span>
+      </div>
+      <div class="cert-divider"></div>
+      <div class="cert-item">
+        <i class="bi bi-shield-fill-check"></i>
+        <span>QS质量认证</span>
+      </div>
+      <div class="cert-divider"></div>
+      <div class="cert-item">
+        <i class="bi bi-award-fill"></i>
+        <span>ISO-9001国际质量体系认证</span>
+      </div>
+      <div class="cert-divider"></div>
+      <div class="cert-item">
+        <i class="bi bi-building-fill-check"></i>
+        <span>综合型中药企业</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 关于我们 ===== -->
+<section id="about">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <!-- 图片 -->
+      <div class="col-lg-6">
+        <div class="about-img-wrapper pe-lg-4">
+          <img
+            src="https://miaoda-site-img.cdn.bcebos.com/images/baidu_image_search_e96a6731-520f-4bd3-8090-5c3671af0092.jpg"
+            alt="临远堂中药材"
+            class="about-img-main"
+            onerror="this.src='https://miaoda-site-img.cdn.bcebos.com/images/MiaoTu_9564c95d-a47b-442e-a6c9-0771ce90b711.jpg'"
+          />
+          <div class="about-img-badge">
+            <strong>2025</strong>
+            <span>年成立</span>
+          </div>
+        </div>
+      </div>
+      <!-- 文字 -->
+      <div class="col-lg-6 ps-lg-4">
+        <span class="section-label">关于临远堂</span>
+        <h2 class="section-title">重铸临远堂<br />声名远播</h2>
+        <div class="section-divider"></div>
+        <p class="lead-text mb-4">
+          临远堂中药（江西）有限公司成立于2025年5月，总投资3000余万元，坐落于拥有
+          <strong>1700余年</strong>中医药文化底蕴的"中国药都"——江西省樟树市。公司集
+          生产、销售、药材种植、农副产品收购、初加工、外贸为一体，是综合型中医药企业。
+        </p>
+        <div class="mb-4 d-flex flex-wrap">
+          <span class="about-tag"><i class="bi bi-leaf"></i>稀有名贵中草药</span>
+          <span class="about-tag"><i class="bi bi-cup-hot"></i>功能袋泡茶系列</span>
+          <span class="about-tag"><i class="bi bi-clipboard2-pulse"></i>养生保健茶系列</span>
+          <span class="about-tag"><i class="bi bi-box-seam"></i>中药饮片</span>
+          <span class="about-tag"><i class="bi bi-tools"></i>OEM代加工</span>
+          <span class="about-tag"><i class="bi bi-globe"></i>外贸出口</span>
+        </div>
+        <ul class="about-list list-unstyled mb-4">
+          <li>
+            <i class="bi bi-check-circle-fill"></i>
+            现有员工<strong>150人</strong>，大专以上40名，专业药师14名
+          </li>
+          <li>
+            <i class="bi bi-check-circle-fill"></i>
+            经营品种<strong>1000余种</strong>，年生产能力<strong>4000余吨</strong>
+          </li>
+          <li>
+            <i class="bi bi-check-circle-fill"></i>
+            年销售规模<strong>1.2亿元</strong>，拥有国内先进检验设备
+          </li>
+          <li>
+            <i class="bi bi-check-circle-fill"></i>
+            通过GMP、QS认证及ISO-9001国际质量体系认证
+          </li>
+          <li>
+            <i class="bi bi-check-circle-fill"></i>
+            健全的售后服务体系，100%出厂合格率质量保障
+          </li>
+        </ul>
+        <a href="#contact" class="btn-gold">了解合作详情</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 统计数据 ===== -->
+<section id="stats">
+  <div class="container">
+    <div class="row g-0">
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="stat-num">3000<sup>万+</sup></div>
+          <span class="stat-unit">元</span>
+          <div class="stat-label">总投资额</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="stat-num">1000<sup>+</sup></div>
+          <span class="stat-unit">种</span>
+          <div class="stat-label">经营品种</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="stat-num">4000<sup>+</sup></div>
+          <span class="stat-unit">吨/年</span>
+          <div class="stat-label">年生产能力</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="stat-num">1.2<sup>亿</sup></div>
+          <span class="stat-unit">元/年</span>
+          <div class="stat-label">年销售额</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 产品系列 ===== -->
+<section id="products">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-label">产品系列</span>
+      <h2 class="section-title">主营产品与服务</h2>
+      <div class="section-divider center"></div>
+      <p class="lead-text" style="max-width:560px;margin:0 auto;">
+        以精湛工艺传承中华药材精髓，提供多元化高品质中医药产品与定制服务
+      </p>
+    </div>
+    <div class="row g-4">
+      <!-- P1 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="product-card">
+          <div class="product-overlay">
+            <div class="product-icon-wrap prd-green">🌿</div>
+            <span class="product-badge">核心品类</span>
+          </div>
+          <div class="product-body">
+            <h5>稀有名贵中草药</h5>
+            <p>甄选道地药材，汇集冬虫夏草、天麻、灵芝等稀有名贵品种，严格溯源，品质卓越。</p>
+          </div>
+        </div>
+      </div>
+      <!-- P2 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="product-card">
+          <div class="product-overlay">
+            <img
+              src="https://miaoda-site-img.cdn.bcebos.com/images/baidu_image_search_d50fed04-6c38-42ea-beed-93cb9e5275e5.jpg"
+              alt="中药饮片"
+              class="product-img"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"
+            />
+            <div class="product-icon-wrap prd-amber" style="display:none;">🍂</div>
+            <span class="product-badge">主力产品</span>
+          </div>
+          <div class="product-body">
+            <h5>精制中药饮片</h5>
+            <p>遵循GMP标准精工炮制，保留药材最大活性成分，1000余种品规，满足多元化临床需求。</p>
+          </div>
+        </div>
+      </div>
+      <!-- P3 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="product-card">
+          <div class="product-overlay">
+            <img
+              src="https://miaoda-site-img.cdn.bcebos.com/images/baidu_image_search_ecdae1fc-5512-4a8f-acc2-ce4ad342a1aa.jpg"
+              alt="养生茶"
+              class="product-img"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"
+            />
+            <div class="product-icon-wrap prd-teal" style="display:none;">🍵</div>
+            <span class="product-badge">热销系列</span>
+          </div>
+          <div class="product-body">
+            <h5>功能袋泡茶系列</h5>
+            <p>精选优质药食同源材料，科学配比，便携冲泡，兼顾健康功效与口感体验。</p>
+          </div>
+        </div>
+      </div>
+      <!-- P4 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="product-card">
+          <div class="product-overlay">
+            <div class="product-icon-wrap prd-wine">🫖</div>
+          </div>
+          <div class="product-body">
+            <h5>养生保健茶系列</h5>
+            <p>依托传统中医理论，结合现代工艺，打造多种调理型养生保健茶，服务健康生活。</p>
+          </div>
+        </div>
+      </div>
+      <!-- P5 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="product-card">
+          <div class="product-overlay">
+            <div class="product-icon-wrap prd-blue">🏭</div>
+          </div>
+          <div class="product-body">
+            <h5>OEM代加工服务</h5>
+            <p>专业代加工团队，支持品牌定制、包装设计、配方研发，助力合作伙伴快速拓展市场。</p>
+          </div>
+        </div>
+      </div>
+      <!-- P6 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="product-card">
+          <div class="product-overlay">
+            <div class="product-icon-wrap prd-gray">🌐</div>
+          </div>
+          <div class="product-body">
+            <h5>电商与外贸业务</h5>
+            <p>布局电子商务平台，拓展全国连锁与加盟代理网络，同时承接国际贸易出口业务。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 核心优势 ===== -->
+<section id="advantages">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-label">核心优势</span>
+      <h2 class="section-title">为何选择临远堂</h2>
+      <div class="section-divider center"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="adv-card">
+          <div class="adv-icon"><i class="bi bi-geo-alt-fill"></i></div>
+          <h5>道地药材产地</h5>
+          <p>植根中国药都樟树，1700余年中医药文化底蕴，道地药材资源得天独厚，溯源保障品质。</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="adv-card">
+          <div class="adv-icon"><i class="bi bi-award-fill"></i></div>
+          <h5>三重权威认证</h5>
+          <p>通过国家GMP认证、QS认证及ISO-9001国际质量体系认证，严守饮片100%出厂合格率。</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="adv-card">
+          <div class="adv-icon"><i class="bi bi-people-fill"></i></div>
+          <h5>专业人才队伍</h5>
+          <p>150人精英团队，14名专业药师，高文化高素质的营销研发管理团队与健全售后服务体系。</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="adv-card">
+          <div class="adv-icon"><i class="bi bi-cpu-fill"></i></div>
+          <h5>先进检验设备</h5>
+          <p>配备国内先进检验设备与系统化管理体系，从原料到成品全程质量监控，保障产品安全。</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="adv-card">
+          <div class="adv-icon"><i class="bi bi-arrow-repeat"></i></div>
+          <h5>全产业链布局</h5>
+          <p>覆盖种植、采购、初加工、精深加工、销售、外贸完整产业链，供应稳定、成本可控。</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="adv-card">
+          <div class="adv-icon"><i class="bi bi-graph-up-arrow"></i></div>
+          <h5>多元化商业模式</h5>
+          <p>电商+连锁+加盟代理+OEM+外贸协同发展，为合作伙伴提供多元化灵活合作方案。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 企业文化 ===== -->
+<section id="culture">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-label" style="color: var(--clr-accent-lt);">企业文化</span>
+      <h2 class="section-title light">以文化铸造百年品牌</h2>
+      <div class="section-divider center"></div>
+      <p class="lead-text light" style="max-width:560px; margin:0 auto;">
+        在新时代坚持科学发展，开拓进取，传承神农百草文化，弘扬传统商道美德
+      </p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="culture-card">
+          <div class="culture-num">01</div>
+          <h4>企业愿景</h4>
+          <p>打造百年老字号，力争做行业示范引领优秀品牌企业</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="culture-card">
+          <div class="culture-num">02</div>
+          <h4>企业宗旨</h4>
+          <p>诚信为人，良心制药</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="culture-card">
+          <div class="culture-num">03</div>
+          <h4>企业理念</h4>
+          <p>动态管理，提升品质，互惠经营，顾客至上</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="culture-card">
+          <div class="culture-num">04</div>
+          <h4>企业价值观</h4>
+          <p>守信 · 勤勉 · 仁爱 · 求真务实</p>
+        </div>
+      </div>
+    </div>
+    <!-- 底部寄语 -->
+    <div class="text-center mt-5 pt-3">
+      <p style="font-family: var(--font-serif); font-size: 1.3rem; color: rgba(255,255,255,.85); letter-spacing: .15em; line-height: 2;">
+        "中医希望天下无疾病！人人都健康，<br />
+        公司愿予药界同仁携手共创中草药繁华昌盛。"
+      </p>
+      <div style="width:80px; height:2px; background:var(--clr-accent); margin:1.5rem auto;"></div>
+      <p style="color: rgba(255,255,255,.5); font-size:.85rem; letter-spacing:.1em;">— 临远堂中药（江西）有限公司</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 招商合作 ===== -->
+<section id="business">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-label">招商合作</span>
+      <h2 class="section-title">携手共创 · 共赢未来</h2>
+      <div class="section-divider center"></div>
+      <p class="lead-text" style="max-width:560px; margin:0 auto;">
+        临远堂诚邀各地合作伙伴，共同发展，共享中医药行业发展红利
+      </p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="biz-card">
+          <div class="biz-icon"><i class="bi bi-shop"></i></div>
+          <h5>全国连锁加盟</h5>
+          <p>成熟品牌运营体系，全程扶持运营，低门槛快速开店，共享品牌红利。</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="biz-card">
+          <div class="biz-icon"><i class="bi bi-person-badge"></i></div>
+          <h5>加盟代理招商</h5>
+          <p>灵活代理政策，区域独家授权，专属销售支持，助力代理商快速盈利。</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="biz-card">
+          <div class="biz-icon"><i class="bi bi-gear-fill"></i></div>
+          <h5>OEM代加工</h5>
+          <p>专业产品研发，配方定制，品牌贴牌，一站式代工服务，快速推出新品。</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="biz-card">
+          <div class="biz-icon"><i class="bi bi-cart3"></i></div>
+          <h5>电子商务合作</h5>
+          <p>支持线上平台合作，提供优质货源与产品支持，共同开拓线上市场。</p>
+        </div>
+      </div>
+    </div>
+    <!-- 合作流程 -->
+    <div class="mt-5 pt-3">
+      <h4 class="text-center" style="font-family: var(--font-serif); color: var(--clr-primary); margin-bottom: 2.5rem;">合作流程</h4>
+      <div class="row g-3 align-items-center">
+        <div class="col text-center">
+          <div style="width:60px;height:60px;background:var(--clr-light);border:2px solid var(--clr-accent);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:1.4rem;color:var(--clr-primary);">
+            <i class="bi bi-telephone"></i>
+          </div>
+          <div style="font-size:.88rem;font-weight:600;color:var(--clr-primary);">①&nbsp;联系咨询</div>
+        </div>
+        <div class="col-auto d-none d-md-block" style="color:var(--clr-accent);font-size:1.3rem;">→</div>
+        <div class="col text-center">
+          <div style="width:60px;height:60px;background:var(--clr-light);border:2px solid var(--clr-accent);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:1.4rem;color:var(--clr-primary);">
+            <i class="bi bi-file-earmark-text"></i>
+          </div>
+          <div style="font-size:.88rem;font-weight:600;color:var(--clr-primary);">②&nbsp;方案洽谈</div>
+        </div>
+        <div class="col-auto d-none d-md-block" style="color:var(--clr-accent);font-size:1.3rem;">→</div>
+        <div class="col text-center">
+          <div style="width:60px;height:60px;background:var(--clr-light);border:2px solid var(--clr-accent);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:1.4rem;color:var(--clr-primary);">
+            <i class="bi bi-pen"></i>
+          </div>
+          <div style="font-size:.88rem;font-weight:600;color:var(--clr-primary);">③&nbsp;签署协议</div>
+        </div>
+        <div class="col-auto d-none d-md-block" style="color:var(--clr-accent);font-size:1.3rem;">→</div>
+        <div class="col text-center">
+          <div style="width:60px;height:60px;background:var(--clr-light);border:2px solid var(--clr-accent);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:1.4rem;color:var(--clr-primary);">
+            <i class="bi bi-rocket-takeoff"></i>
+          </div>
+          <div style="font-size:.88rem;font-weight:600;color:var(--clr-primary);">④&nbsp;启动合作</div>
+        </div>
+        <div class="col-auto d-none d-md-block" style="color:var(--clr-accent);font-size:1.3rem;">→</div>
+        <div class="col text-center">
+          <div style="width:60px;height:60px;background:var(--clr-light);border:2px solid var(--clr-accent);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:1.4rem;color:var(--clr-primary);">
+            <i class="bi bi-graph-up"></i>
+          </div>
+          <div style="font-size:.88rem;font-weight:600;color:var(--clr-primary);">⑤&nbsp;共同成长</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 联系我们 ===== -->
+<section id="contact">
+  <div class="container">
+    <div class="row g-5">
+      <!-- 左侧信息 -->
+      <div class="col-lg-5">
+        <span class="section-label">联系我们</span>
+        <h2 class="section-title light mb-2">携手临远堂</h2>
+        <div class="section-divider"></div>
+        <p class="lead-text light mb-4">
+          无论您是合作伙伴、加盟商还是采购客户，欢迎随时与我们联系，共同探讨合作机会。
+        </p>
+        <div class="contact-info-item">
+          <div class="contact-info-icon"><i class="bi bi-geo-alt-fill"></i></div>
+          <div class="contact-info-text">
+            <h6>公司地址</h6>
+            <p>江西省宜春市樟树市（中国药都）</p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon"><i class="bi bi-telephone-fill"></i></div>
+          <div class="contact-info-text">
+            <h6>招商热线</h6>
+            <p>400-XXX-XXXX</p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon"><i class="bi bi-envelope-fill"></i></div>
+          <div class="contact-info-text">
+            <h6>联系邮箱</h6>
+            <p>business@lingyuantang.com</p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon"><i class="bi bi-clock-fill"></i></div>
+          <div class="contact-info-text">
+            <h6>工作时间</h6>
+            <p>周一至周六 09:00 — 18:00</p>
+          </div>
+        </div>
+        <div class="d-flex gap-3 mt-4">
+          <a href="#" style="width:40px;height:40px;border-radius:4px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.65);font-size:1.1rem;transition:all .3s;text-decoration:none;"
+            onmouseover="this.style.background='var(--clr-accent)';this.style.color='#111'"
+            onmouseout="this.style.background='rgba(255,255,255,.1)';this.style.color='rgba(255,255,255,.65)'">
+            <i class="bi bi-wechat"></i></a>
+          <a href="#" style="width:40px;height:40px;border-radius:4px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.65);font-size:1.1rem;transition:all .3s;text-decoration:none;"
+            onmouseover="this.style.background='var(--clr-accent)';this.style.color='#111'"
+            onmouseout="this.style.background='rgba(255,255,255,.1)';this.style.color='rgba(255,255,255,.65)'">
+            <i class="bi bi-telephone-fill"></i></a>
+          <a href="#" style="width:40px;height:40px;border-radius:4px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.65);font-size:1.1rem;transition:all .3s;text-decoration:none;"
+            onmouseover="this.style.background='var(--clr-accent)';this.style.color='#111'"
+            onmouseout="this.style.background='rgba(255,255,255,.1)';this.style.color='rgba(255,255,255,.65)'">
+            <i class="bi bi-envelope-fill"></i></a>
+        </div>
+      </div>
+      <!-- 右侧表单 -->
+      <div class="col-lg-7">
+        <div class="contact-form">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label>您的姓名</label>
+              <input type="text" class="form-control" placeholder="请输入姓名" />
+            </div>
+            <div class="col-md-6">
+              <label>联系电话</label>
+              <input type="tel" class="form-control" placeholder="请输入手机号" />
+            </div>
+            <div class="col-md-6">
+              <label>公司名称</label>
+              <input type="text" class="form-control" placeholder="请输入公司名称" />
+            </div>
+            <div class="col-md-6">
+              <label>合作意向</label>
+              <select class="form-control">
+                <option value="" style="background:#333;">请选择合作类型</option>
+                <option value="1" style="background:#333;">全国连锁加盟</option>
+                <option value="2" style="background:#333;">加盟代理</option>
+                <option value="3" style="background:#333;">OEM代加工</option>
+                <option value="4" style="background:#333;">产品采购</option>
+                <option value="5" style="background:#333;">电商合作</option>
+                <option value="6" style="background:#333;">其他合作</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label>留言内容</label>
+              <textarea class="form-control" rows="5" placeholder="请简述您的需求或问题，我们将尽快回复..."></textarea>
+            </div>
+            <div class="col-12">
+              <button type="button" class="btn-gold w-100" style="text-align:center; cursor:pointer; border:none; font-family: var(--font-sans);" onclick="this.textContent='✓ 提交成功，我们将尽快与您联系！'; this.style.background='var(--clr-secondary)'; setTimeout(()=>{this.textContent='立即提交咨询'; this.style.background='';}, 3000)">
+                立即提交咨询
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 页脚 ===== -->
+<footer id="footer">
+  <div class="container">
+    <div class="row g-4">
+      <!-- 品牌 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="footer-logo mb-2">
+          <strong>临远堂中药（江西）有限公司</strong>
+        </div>
+        <p class="footer-desc">
+          植根中国药都樟树，传承1700余年中医药文化，秉承"诚信为人，良心制药"宗旨，
+          致力于打造百年老字号品牌，以绿色发展造福百姓健康。
+        </p>
+        <div class="d-flex gap-2 flex-wrap">
+          <span style="background:rgba(200,150,12,.15);border:1px solid rgba(200,150,12,.3);color:var(--clr-accent-lt);font-size:.75rem;padding:.2rem .6rem;border-radius:2px;">GMP认证</span>
+          <span style="background:rgba(200,150,12,.15);border:1px solid rgba(200,150,12,.3);color:var(--clr-accent-lt);font-size:.75rem;padding:.2rem .6rem;border-radius:2px;">QS认证</span>
+          <span style="background:rgba(200,150,12,.15);border:1px solid rgba(200,150,12,.3);color:var(--clr-accent-lt);font-size:.75rem;padding:.2rem .6rem;border-radius:2px;">ISO-9001</span>
+        </div>
+      </div>
+      <!-- 快速导航 -->
+      <div class="col-lg-2 col-md-6 footer-links">
+        <h6>快速导航</h6>
+        <ul>
+          <li><a href="#about">关于我们</a></li>
+          <li><a href="#products">产品系列</a></li>
+          <li><a href="#advantages">核心优势</a></li>
+          <li><a href="#culture">企业文化</a></li>
+          <li><a href="#business">招商合作</a></li>
+        </ul>
+      </div>
+      <!-- 产品服务 -->
+      <div class="col-lg-2 col-md-6 footer-links">
+        <h6>产品服务</h6>
+        <ul>
+          <li><a href="#">名贵中草药</a></li>
+          <li><a href="#">中药饮片</a></li>
+          <li><a href="#">功能袋泡茶</a></li>
+          <li><a href="#">养生保健茶</a></li>
+          <li><a href="#">OEM代加工</a></li>
+        </ul>
+      </div>
+      <!-- 联系信息 -->
+      <div class="col-lg-4 col-md-6 footer-links">
+        <h6>联系信息</h6>
+        <ul>
+          <li style="color:rgba(255,255,255,.45);font-size:.85rem;">📍 江西省宜春市樟树市（中国药都）</li>
+          <li style="color:rgba(255,255,255,.45);font-size:.85rem;">📞 招商热线：400-XXX-XXXX</li>
+          <li style="color:rgba(255,255,255,.45);font-size:.85rem;">✉️ business@lingyuantang.com</li>
+          <li style="color:rgba(255,255,255,.45);font-size:.85rem;">🕘 工作日 09:00 — 18:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 临远堂中药（江西）有限公司 版权所有</p>
+      <p>传承神农百草文化 · 弘扬传统商道美德 · 中国药都 · 江西樟树</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== 浮动按钮 ===== -->
+<div class="float-btn">
+  <a href="tel:400XXXXXXX" class="float-phone" title="拨打电话"><i class="bi bi-telephone-fill"></i></a>
+  <a href="#hero" class="float-top" title="回到顶部"><i class="bi bi-chevron-up"></i></a>
+</div>
+
+<!-- ===== JS ===== -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // 导航栏滚动效果
+  const nav = document.getElementById('mainNav');
+  const topbarH = document.getElementById('topbar').offsetHeight;
+
+  function adjustNav() {
+    if (window.scrollY > topbarH) {
+      nav.classList.add('scrolled');
+      nav.style.top = '0';
+    } else {
+      nav.classList.remove('scrolled');
+      nav.style.top = topbarH - window.scrollY + 'px';
+    }
+  }
+
+  window.addEventListener('scroll', adjustNav, { passive: true });
+  adjustNav();
+
+  // 数字计数动画
+  function animateCount(el, target, suffix, duration = 1600) {
+    const start = performance.now();
+    const isDecimal = target % 1 !== 0;
+    function step(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      const val = isDecimal
+        ? (ease * target).toFixed(1)
+        : Math.round(ease * target);
+      el.dataset.display = val + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  // IntersectionObserver for stats
+  const statsEls = document.querySelectorAll('.stat-num');
+  const statsData = [
+    { target: 3000, suffix: '万+' },
+    { target: 1000, suffix: '+' },
+    { target: 4000, suffix: '+' },
+    { target: 1.2,  suffix: '亿' },
+  ];
+
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const idx = Array.from(statsEls).indexOf(entry.target);
+        const d = statsData[idx];
+        const supEl = entry.target.querySelector('sup');
+        const supText = supEl ? supEl.outerHTML : '';
+        const raw = entry.target.textContent.replace(/[^0-9.]/g, '');
+        const numSpan = document.createElement('span');
+        numSpan.className = 'count-val';
+
+        let frame = 0;
+        const duration = 1800;
+        const start = performance.now();
+        function tick(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const ease = 1 - Math.pow(1 - progress, 4);
+          const val = d.suffix === '亿'
+            ? (ease * d.target).toFixed(1)
+            : Math.round(ease * d.target);
+          entry.target.innerHTML = val + supText;
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+        statsObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  statsEls.forEach(el => statsObserver.observe(el));
+
+  // 卡片滑入动画
+  const fadeEls = document.querySelectorAll('.adv-card, .product-card, .culture-card, .biz-card');
+  const fadeObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '0';
+        entry.target.style.transform = 'translateY(30px)';
+        setTimeout(() => {
+          entry.target.style.transition = 'opacity .6s ease, transform .6s ease';
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }, (entry.target.dataset.delay || 0) * 1);
+        fadeObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  fadeEls.forEach((el, i) => {
+    el.dataset.delay = (i % 4) * 80;
+    el.style.opacity = '0';
+    fadeObserver.observe(el);
+  });
+</script>
+</body>
+</html>
